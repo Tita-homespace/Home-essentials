@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góc Decor & Tiện Ích - Shopee Affiliate Bio</title>
+  
+  <!-- Thư viện Icon FontAwesome để hiển thị các biểu tượng mạng xã hội và tiện ích -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tệp CSS chứa giao diện chính -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Các nút điều khiển nổi (Đổi chủ đề sáng tối, Chia sẻ) -->
+  <div class="floating-controls">
+    <button id="theme-toggle" class="control-btn" aria-label="Đổi giao diện Sáng/Tối">
+      <i class="fa-regular fa-moon"></i>
+    </button>
+    <button id="share-btn" class="control-btn" aria-label="Chia sẻ trang">
+      <i class="fa-regular fa-share-from-square"></i>
+    </button>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- PHẦN 1: THẺ THÔNG TIN CÁ NHÂN (PROFILE) -->
+    <header class="profile-card" id="profile-container">
+      <div class="avatar-wrapper">
+        <!-- Render động từ JavaScript -->
+        <div class="avatar-image-skeleton" style="width: 100px; height: 100px; border-radius: 50%; background: #ddd;"></div>
+      </div>
+      <!-- Tên và bio sẽ được render động -->
+    </header>
+
+    <!-- PHẦN 2: DÒNG SẢN PHẨM NỔI BẬT (SPOTLIGHT / HOT DEALS) -->
+    <section class="spotlight-container" id="spotlight-section">
+      <h2 class="section-title"><i class="fa-solid fa-fire"></i> Món Hot Giảm Sâu</h2>
+      <div class="spotlight-slider" id="spotlight-slider">
+        <!-- Spotlight Cards được tự động render từ JavaScript -->
+      </div>
+    </section>
+
+    <!-- PHẦN 3: THANH TÌM KIẾM & BỘ LỌC DANH MỤC -->
+    <section class="search-filter-box">
+      <!-- Tìm kiếm -->
+      <div class="search-wrapper">
+        <input type="text" id="search-input" class="search-input" placeholder="Tìm sản phẩm bạn cần...">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      </div>
+      
+      <!-- Bộ lọc danh mục dạng thanh trượt ngang -->
+      <div class="categories-slider" id="categories-container">
+        <button class="category-tab active" data-category="all">Tất cả</button>
+        <button class="category-tab" data-category="bedroom">Phòng ngủ</button>
+        <button class="category-tab" data-category="livingroom">Phòng khách</button>
+        <button class="category-tab" data-category="kitchen">Nhà bếp</button>
+        <button class="category-tab" data-category="gadgets">Đồ tiện ích</button>
+      </div>
+    </section>
+
+    <!-- PHẦN 4: DANH SÁCH SẢN PHẨM CHÍNH -->
+    <main class="product-grid" id="product-grid">
+      <!-- Danh sách sản phẩm được render động từ app.js -->
+    </main>
+
+  </div>
+
+  <!-- TOAST THÔNG BÁO KHI SAO CHÉP LIÊN KẾT -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Đã sao chép liên kết trang!</span>
+  </div>
+
+  <!-- Nạp dữ liệu sản phẩm trước, sau đó nạp mã logic ứng dụng -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

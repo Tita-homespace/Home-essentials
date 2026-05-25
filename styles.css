@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* --- HỆ THỐNG ĐỊNH NGHĨA BIẾN (CSS VARIABLES) --- */
+:root {
+  /* Chế độ Sáng (Mặc định) - Tông màu Kem/Đất Nung Ấm Áp */
+  --bg-primary: #f6f3ed;
+  --bg-gradient: linear-gradient(135deg, #f6f3ed 0%, #ede6db 100%);
+  --bg-card: rgba(255, 255, 255, 0.65);
+  --bg-spotlight: rgba(255, 255, 255, 0.8);
+  --text-primary: #2d2623;
+  --text-secondary: #746661;
+  --accent: #e05c36; /* Màu cam đất nung cao cấp, gợi nhớ Shopee nhưng sang hơn */
+  --accent-rgb: 224, 92, 54;
+  --accent-hover: #c54a26;
+  --accent-light: rgba(224, 92, 54, 0.1);
+  --border-color: rgba(255, 255, 255, 0.5);
+  --border-light: rgba(224, 92, 54, 0.15);
+  --shadow-primary: 0 8px 32px 0 rgba(139, 122, 114, 0.15);
+  --shadow-hover: 0 16px 40px 0 rgba(139, 122, 114, 0.25);
+  --star-color: #f5a623;
+  --glass-blur: blur(20px);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  /* Chế độ Tối - Tông đen gỗ mun huyền bí và sang trọng */
+  --bg-primary: #12100f;
+  --bg-gradient: linear-gradient(135deg, #12100f 0%, #1c1816 100%);
+  --bg-card: rgba(28, 24, 22, 0.7);
+  --bg-spotlight: rgba(36, 31, 29, 0.85);
+  --text-primary: #f1ede9;
+  --text-secondary: #aba09b;
+  --accent: #f27552;
+  --accent-rgb: 242, 117, 82;
+  --accent-hover: #fa8f70;
+  --accent-light: rgba(242, 117, 82, 0.15);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-light: rgba(242, 117, 82, 0.2);
+  --shadow-primary: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 16px 40px 0 rgba(0, 0, 0, 0.6);
+  --star-color: #ffb433;
+}
+
+/* --- THIẾT LẬP CƠ BẢN --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 10px 80px 10px;
+  overflow-x: hidden;
+  transition: background var(--transition-smooth);
+}
+
+/* Khung bọc trung tâm - Tối ưu cho hiển thị Điện Thoại */
+.app-container {
+  width: 100%;
+  max-width: 780px; /* Tăng từ 580px lên 780px để mở rộng sang hai bên */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ĐIỀU KHIỂN GIAO DIỆN (THEME & SHARE) --- */
+.floating-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+}
+
+.control-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-primary);
+  transition: var(--transition-smooth);
+}
+
+.control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.control-btn i {
+  font-size: 1.1rem;
+}
+
+/* --- THẺ THÔNG TIN CÁ NHÂN (PROFILE) --- */
+.profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 28px;
+  padding: 35px 25px 25px 25px;
+  text-align: center;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hiệu ứng hình tròn phát sáng phía sau avatar */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.avatar-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  transition: var(--transition-smooth);
+}
+
+.profile-card:hover .avatar-image {
+  transform: scale(1.05) rotate(3deg);
+  border-color: var(--accent);
+}
+
+.verified-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: var(--accent);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.75rem;
+  border: 2px solid var(--bg-primary);
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.profile-username {
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.profile-bio {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  max-width: 420px;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.social-icon {
+  background: var(--accent-light);
+  color: var(--accent);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+}
+
+.social-icon:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(var(--accent-rgb), 0.3);
+}
+
+/* --- KHU VỰC NỔI BẬT (SPOTLIGHT / HOT DEALS) --- */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title i {
+  color: var(--accent);
+}
+
+.spotlight-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spotlight-slider {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: none; /* Ẩn scrollbar trên Firefox */
+}
+
+.spotlight-slider::-webkit-scrollbar {
+  display: none; /* Ẩn scrollbar trên Chrome/Safari */
+}
+
+.spotlight-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  background: var(--bg-spotlight);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  gap: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.spotlight-card:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+
+.spotlight-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.spotlight-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.spotlight-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  align-self: flex-start;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.spotlight-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.spotlight-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.spotlight-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.spotlight-price-old {
+  font-size: 0.85rem;
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+/* --- TÌM KIẾM & BỘ LỌC (SEARCH & FILTERS) --- */
+.search-filter-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid var(--border-light);
+  padding: 12px 16px 12px 42px;
+  border-radius: 16px;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: var(--transition-smooth);
+}
+
+.search-input:focus {
+  background: rgba(var(--accent-rgb), 0.07);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.search-input:focus + .search-icon {
+  color: var(--accent);
+}
+
+/* Thanh trượt ngang chứa các danh mục phân loại */
+.categories-slider {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+
+.categories-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tab {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.category-tab:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.category-tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.25);
+}
+
+/* --- DANH SÁCH SẢN PHẨM (PRODUCT LIST) --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Mặc định hiển thị 3 cột trên PC và màn hình rộng */
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr); /* Tự động chuyển thành 2 cột trên điện thoại nhỏ để tránh quá chật */
+  }
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  flex-direction: column; /* Đổi sang chiều dọc */
+  gap: 10px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-light);
+}
+
+.product-image-container {
+  width: 100%; /* Chiếm toàn bộ chiều rộng của thẻ */
+  height: 150px; /* Chiều cao cố định của ảnh */
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+.product-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  gap: 8px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.product-rating {
+  font-size: 0.8rem;
+  color: var(--star-color);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.product-clicks {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.product-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.7em; /* Chiều cao cố định cho 2 dòng để các thẻ thẳng hàng */
+}
+
+.product-description {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-footer {
+  display: flex;
+  flex-direction: column; /* Xếp dọc nhãn giá và nút */
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+  margin-top: auto;
+}
+
+.price-container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 100%;
+}
+
+.price-new {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.price-old {
+  font-size: 0.8rem;
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.buy-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Căn giữa nội dung trong nút */
+  gap: 4px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.2);
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+.buy-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.35);
+}
+
+/* Trạng thái không tìm thấy sản phẩm */
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.no-results i {
+  font-size: 2.5rem;
+  color: var(--border-light);
+}
+
+/* --- TOAST THÔNG BÁO --- */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(45, 38, 35, 0.95);
+  color: #f1ede9;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast i {
+  color: var(--accent);
+}
+
+/* Custom Scrollbar cho toàn trang web */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.4);
+}
